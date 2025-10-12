@@ -132,7 +132,8 @@ namespace CsCaclaulator
                 table.Rows.Add(row);
                 return Convert.ToDouble(row["expression"]);
 
-            } catch
+            }
+            catch
             {
                 throw new Exception("Error!");
             }
@@ -144,11 +145,36 @@ namespace CsCaclaulator
             try
             {
                 showBox.Text = Evaluate(showBox.Text).ToString();
-            } catch
+            }
+            catch
             {
                 showBox.Text = "Error!";
             }
 
+        }
+
+        private void remainingBtn_Click(object sender, EventArgs e)
+        {
+            if (showBox.Text != "Error!")
+            {
+                showBox.Text = showBox.Text + "%";
+            }
+        }
+
+        private void openPBtn_Click(object sender, EventArgs e)
+        {
+            if (showBox.Text != "Error!")
+            {
+                showBox.Text = showBox.Text + "(";
+            }
+        }
+
+        private void closePBtn_Click(object sender, EventArgs e)
+        {
+            if (showBox.Text != "Error!")
+            {
+                showBox.Text = showBox.Text + ")";
+            }
         }
     }
 }
